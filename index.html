@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simplified Movies API ref</title>
+    <link rel="stylesheet" href="style.css"></link/>
+    <script src= "https://www.omdbapi.com/?apikey=995516c&s=Christmas"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <img
+          src="./assets/fes-logo.png"
+          alt=""
+          class="logo__img"
+          width="50px"
+        />
+        <div class="logo__title"><span>Simplified</span> Flix</div>
+      </div>
+      <form class="search-form" id="searchForm">
+        <div class="search-form__group">
+          <input
+            class="search-form__input"
+            type="text"
+            id="searchInput"
+            placeholder="Search movies..."
+            required
+          />
+          <!-- no need for button with an onClick because it's part of a form with a type="submit" below  -->
+          <button class="search-form__button" type="submit" aria-label="Search">
+            <svg
+              class="search-form__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </nav>
+
+    <main>
+      <div class="controls">
+        <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
+        <div>
+          <label  form="sortSelect">Sort:</label>
+          <select id="sort">
+          <option value="title-asc">Title A_to_Z</option>
+          <option value="title-desc">Title Z_to_A</option>
+          <option value="year-asc">Year: oldest first</option>
+          <option value="year-desc">Year: newest first</option>
+        </select>
+          </select>
+        </div>
+      </div>
+
+      <div class="movies-grid" id="moviesGrid">
+       
+       <!-- replace the hardcoded values below with dynamic data from your API.  Hint: use .map inside your javascript file (i.e. script.js)-->
+      </div>
+        
+      <div class="movie-card">
+          <img 
+          class="movie-card__img"
+          src= "https://m.media-amazon.com/images/M/MV5BNmYxOTAzZWYtOGI3Yi00ODc3LTk5ZjYtZTY0MzVkZTg3YmRiXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg"
+           />
+          <h2 class="movie-card__title">The Nighmare Before Christmas</h2>
+          <p class="movie-card__year">1993</p>
+        </div>
+  
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BZDFhMjEwOWItYmYxNy00NjIxLWFiMmUtNjU5ZDFjNzYwY2I2XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
+          />
+          <h2 class="movie-card__title">How the Grinch Stole Christmas</h2>
+          <p class="movie-card__year">2000</p>
+        </div>
+  
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BZDgxYzI2YWItNmUyNS00ZWE4LWEzZDctYTk1M2VkYjhkOWVmXkEyXkFqcGc@._V1_QL75_UX380_CR0,3,380,562_.jpg"
+            alt=""
+          />
+          <h2 class="movie-card__title">National Lampoon's Christmas Vacation</h2>
+          <p class="movie-card__year">1989</p>
+        </div>
+  
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BZWZhYzI1YjktYzJjYy00NjIwLWE0MGItNWM4YWM2ZjFkNGM0XkEyXkFqcGc@._V1_QL75_UX380_CR0,8,380,562_.jpg"
+            alt=""
+          />
+          <h2 class="movie-card__title">A Christmas Story</h2>
+          <p class="movie-card__year">1983</p>
+        </div>
+                
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BMTM1MTI5ODU4MV5BMl5BanBnXkFtZTcwNTYyNTU4Mg@@._V1_QL75_UY562_CR0,0,380,562_.jpg"
+          />
+           <h2 class="movie-card__title">A Christmas Carol</h2>
+          <p class="movie-card__year">2009</p>
+          </div>
+             
+          <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src= "https://m.media-amazon.com/images/M/MV5BNTA3NjU3OTM2MV5BMl5BanBnXkFtZTgwNjQ2MzE1NjM@._V1_QL75_UX380_CR0,0,380,562_.jpg"
+            alt=""
+          />
+            <h2 class="movie-card__title">The Christmas Chronicles</h2>
+          <p class="movie-card__year">2018</p>
+
+        </div>
+   
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BNTIwOTAyMDgtNTY1Zi00ZWMyLWFjMjAtNjI5YWIyOTE2NDJhXkEyXkFqcGc@._V1_QL75_UY562_CR0,0,380,562_.jpg"
+            alt=""
+          />
+           <h2 class="movie-card__title">The Muppet Christmas Carol</h2>
+          <p class="movie-card__year">1992</p>
+        </div>
+        
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BMzA1NTQzMjAyOV5BMl5BanBnXkFtZTcwNDcyMjY2Ng@@._V1_QL75_UY562_CR0,0,380,562_.jpg"
+            alt=""
+          />
+           <h2 class="movie-card__title">A Very Harold & Kumas Christmas</h2>
+          <p class="movie-card__year">2011</p>
+        </div>
+
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BMDhiMjg4ODMtYjgyNi00YjZkLWE0ZGItNjU0NGVlMzViZjdlXkEyXkFqcGc@._V1_QL75_UY562_CR4,0,380,562_.jpg"
+            alt=""
+          />
+           <h2 class="movie-card__title">Office Christmas Party</h2>
+          <p class="movie-card__year">2016</p>
+        </div>
+
+        <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="https://m.media-amazon.com/images/M/MV5BY2NlNTMwYzgtZjI2Ny00ZWExLWE2NDUtNzFlYTQyMmY1NjkwXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
+            alt=""
+          />
+           <h2 class="movie-card__title">Last Christmas</h2>
+          <p class="movie-card__year">2019</p>
+        </div>
+
+        <!-- replace the hardcoded values above with dynamic data from your API.  Hint: use .map -->
+      </div>
+    </main>
+    
+    <footer>
+      <p>Created by Brian J. Russell. Powered by OMDBapi.</p>
+      
+    </footer>
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>
+
+
