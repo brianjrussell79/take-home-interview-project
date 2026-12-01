@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://kit.fontawesome.com/1758d5f575.js");
 
 * {
   box-sizing: border-box;
@@ -66,6 +67,8 @@ nav:has(.search-form__input:hover) {
   background-size: 100% 100%, 250% 100%;
   animation: navShimmer 1.5s linear infinite;
 }
+
+
 
 @keyframes navShimmer {
   0% {
@@ -146,6 +149,34 @@ nav:has(.search-form__input:hover) {
 
 .search-form__button:hover {
   background-color: #b8d5dd;
+}
+
+.search-form__button--loading {
+  position: absolute;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: none;
+  color: #333;
+}
+
+.hidden {
+  display:none !important;
+}
+
+.spinner {
+  display: inline-block;
+  width: 45px; 
+  height: 45px;
+  border: 5px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+    
 }
 
 .search-form__icon {
@@ -264,6 +295,24 @@ main {
   width: 40%;
 }
 
+/* Loading container */
+#loading {
+  text-align: center;
+  padding: 30px;
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+ to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shimmer Animation */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;

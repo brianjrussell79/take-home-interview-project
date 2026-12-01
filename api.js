@@ -1,6 +1,5 @@
-const apikey = "https://www.omdbapi.com/?apikey=995516c&s=Christmas";
 
-// // Put API KEY into a config.js that is gitignored
+
 
 
 // // Create the Christmas Movie List from OMDBapi with API_KEY and Christmas search, page 1
