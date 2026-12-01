@@ -27,7 +27,8 @@
             placeholder="Search movies..."
             required
           />
-          <!-- no need for button with an onClick because it's part of a form with a type="submit" below  -->
+         
+                    
           <button class="search-form__button" type="submit" aria-label="Search">
             <svg
               class="search-form__icon"
@@ -49,23 +50,25 @@
     <main>
       <div class="controls">
         <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
-        <div>
+      <div>
           <label  form="sortSelect">Sort:</label>
           <select id="sort">
           <option value="title-asc">Title A_to_Z</option>
           <option value="title-desc">Title Z_to_A</option>
           <option value="year-asc">Year: oldest first</option>
           <option value="year-desc">Year: newest first</option>
+          <select id="movie-container">
+          </select>
+        </select>
+      </select>
         </select>
           </select>
         </div>
       </div>
 
       <div class="movies-grid" id="moviesGrid">
-       
-       <!-- replace the hardcoded values below with dynamic data from your API.  Hint: use .map inside your javascript file (i.e. script.js)-->
-      </div>
-        
+        <!-- replace the hardcoded values below with dynamic data from your API.  Hint: use .map inside your javascript file (i.e. script.js)-->
+             
       <div class="movie-card">
           <img 
           class="movie-card__img"
@@ -88,7 +91,7 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BZDgxYzI2YWItNmUyNS00ZWE4LWEzZDctYTk1M2VkYjhkOWVmXkEyXkFqcGc@._V1_QL75_UX380_CR0,3,380,562_.jpg"
-            alt=""
+           
           />
           <h2 class="movie-card__title">National Lampoon's Christmas Vacation</h2>
           <p class="movie-card__year">1989</p>
@@ -98,7 +101,7 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BZWZhYzI1YjktYzJjYy00NjIwLWE0MGItNWM4YWM2ZjFkNGM0XkEyXkFqcGc@._V1_QL75_UX380_CR0,8,380,562_.jpg"
-            alt=""
+                      
           />
           <h2 class="movie-card__title">A Christmas Story</h2>
           <p class="movie-card__year">1983</p>
@@ -117,7 +120,7 @@
           <img
             class="movie-card__img"
             src= "https://m.media-amazon.com/images/M/MV5BNTA3NjU3OTM2MV5BMl5BanBnXkFtZTgwNjQ2MzE1NjM@._V1_QL75_UX380_CR0,0,380,562_.jpg"
-            alt=""
+           
           />
             <h2 class="movie-card__title">The Christmas Chronicles</h2>
           <p class="movie-card__year">2018</p>
@@ -128,8 +131,8 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BNTIwOTAyMDgtNTY1Zi00ZWMyLWFjMjAtNjI5YWIyOTE2NDJhXkEyXkFqcGc@._V1_QL75_UY562_CR0,0,380,562_.jpg"
-            alt=""
-          />
+           
+           />
            <h2 class="movie-card__title">The Muppet Christmas Carol</h2>
           <p class="movie-card__year">1992</p>
         </div>
@@ -138,7 +141,7 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BMzA1NTQzMjAyOV5BMl5BanBnXkFtZTcwNDcyMjY2Ng@@._V1_QL75_UY562_CR0,0,380,562_.jpg"
-            alt=""
+                      
           />
            <h2 class="movie-card__title">A Very Harold & Kumas Christmas</h2>
           <p class="movie-card__year">2011</p>
@@ -148,7 +151,7 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BMDhiMjg4ODMtYjgyNi00YjZkLWE0ZGItNjU0NGVlMzViZjdlXkEyXkFqcGc@._V1_QL75_UY562_CR4,0,380,562_.jpg"
-            alt=""
+           
           />
            <h2 class="movie-card__title">Office Christmas Party</h2>
           <p class="movie-card__year">2016</p>
@@ -158,12 +161,12 @@
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BY2NlNTMwYzgtZjI2Ny00ZWExLWE2NDUtNzFlYTQyMmY1NjkwXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
-            alt=""
+           
           />
            <h2 class="movie-card__title">Last Christmas</h2>
           <p class="movie-card__year">2019</p>
         </div>
-
+      </div>
         <!-- replace the hardcoded values above with dynamic data from your API.  Hint: use .map -->
       </div>
     </main>

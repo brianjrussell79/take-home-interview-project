@@ -1,18 +1,36 @@
+// const API_KEY = "995516c";
+// const API_URL = "https://www.omdbapi.com/";
 
-const API_KEY = "995516c&s";
+const API_KEY = "995516c";
 const API_URL = "https://www.omdbapi.com/";
 
-const christmasMovies = [
-  { title: "The Nightmare Before Christmas", id: "tt0107688" },
-  { title: "How the Grinch Stole Christmas", id: "tt0170016" },
-  { title: "National Lampoon's Christmas Vacation", id: "tt0097958" },
-  { title: "A Christmas Story", id: "tt0085334" },
-  { title: "A Christmas Carol", id: "tt1067106" },
-  { title: "Last Christmas", id: "tt8623904" },
-  { title: "The Christmas Chronicles", id: "tt2990140" },
-  { title: "Office Christmas Party", id: "tt1711525" },
-  { title: "The Muppet Christmas Carol", id: "tt0104940" },
-  { title: "A Very Harold & Kumar Christmas", id: "tt1268799" }
+const moviesDetails = [
+  {
+    Title: "The Nightmare Before Christmas",
+    imdbId: "tt0107688",
+    year: "1993",
+  },
+  {
+    Title: "How the Grinch Stole Christmas",
+    imdbId: "tt0170016",
+    year: "2000",
+  },
+  {
+    Title: "National Lampoon's Christmas Vacation",
+    imdbId: "tt0097958",
+    year: "1989",
+  },
+  { Title: "A Christmas Story", imdbId: "tt0085334", year: "1983" },
+  { Title: "A Christmas Carol", imdbId: "tt1067106", year: "2009" },
+  { Title: "Last Christmas", imdbId: "tt8623904", year: "2019" },
+  { Title: "The Christmas Chronicles", imdbId: "tt2990140", year: "2018" },
+  { Title: "Office Christmas Party", imdbId: "tt1711525", year: "2016" },
+  { Title: "The Muppet Christmas Carol", imdbId: "tt0104940", year: "1992" },
+  {
+    Title: "A Very Harold & Kumar Christmas",
+    imdbId: "tt1268799",
+    year: "2011",
+  },
 ];
 
 const movieContainer = document.querySelector("#movie-container");
@@ -21,12 +39,17 @@ const yearFilter = document.querySelector("#year-filter");
 const loading = document.querySelector("#loading");
 const message = document.querySelector("#message");
 
-let movies = [];
+// Store movies in a map
+let movies = new Map(moviesDetails.map((movie) => [movie.imdbId, movie]));
 
+const movieList = [...movies.values()];
 
-async function fetchMovieDetails(imdbID) {
+populateYearFilter([...movies.values(year)]);
+
+// Fetch the first page of Christmas movie search results
+async function fetchChristmasMovies() {
   const response = await fetch(
-    `${API_URL}?i=${imdbID}&apikey=${API_KEY}`
+    `${API_URL}?s=Christmas&type=movie&page=1&apikey=${API_KEY}`,
   );
 
   if (!response.ok) {
@@ -39,18 +62,36 @@ async function fetchMovieDetails(imdbID) {
     throw new Error(data.Error);
   }
 
+  return data.Search;
+}
+
+// Fetch detailed information for an individual movie
+async function fetchMovieDetails(imdbID) {
+  const response = await fetch(`${API_URL}?i=${imdbID}&apikey=${API_KEY}`);
+
+  if (!response.ok) {
+    throw new Error("Unable to fetch movie details.");
+  }
+
+  const data = await response.json();
+
+  if (data.Response === "False") {
+    throw new Error(data.Error);
+  }
+
   return data;
 }
 
+// Load movies dynamically from OMDb
 async function loadMovies() {
   loading.hidden = false;
   message.textContent = "";
 
   try {
+    const searchResults = await fetchChristmasMovies();
+
     movies = await Promise.all(
-      christmasMovies.map(movie =>
-        fetchMovieDetails(movie.id)
-      )
+      searchResults.map((movie) => fetchMovieDetails(movie.imdbID)),
     );
 
     displayMovies(movies);
@@ -62,6 +103,7 @@ async function loadMovies() {
   }
 }
 
+// Display movie cards
 function displayMovies(movieList) {
   movieContainer.innerHTML = "";
 
@@ -72,17 +114,21 @@ function displayMovies(movieList) {
 
   message.textContent = "";
 
-  movieList.forEach(movie => {
+  movieList.forEach((movie) => {
     const card = document.createElement("article");
     card.classList.add("movie-card");
 
     const poster =
-      movie.Poster !== "N/A"
-        ? movie.Poster
-        : "https://placehold.co/300x450?text=No+Poster";
+      movie.Poster !== "N/A" ?
+        movie.Poster
+      : "https://placehold.co/300x450?text=No+Poster";
 
     card.innerHTML = `
-      <img src="${poster}" alt="${movie.Title} poster">
+      <img
+        src="${poster}"
+        alt="${movie.Title} poster"
+      >
+
       <div class="movie-info">
         <h2>${movie.Title}</h2>
         <p>${movie.Year}</p>
@@ -94,31 +140,33 @@ function displayMovies(movieList) {
   });
 }
 
+// Populate the year dropdown
 function populateYearFilter(movieList) {
-  const years = [
-    ...new Set(movieList.map(movie => movie.Year))
-  ].sort();
+  yearFilter.innerHTML = `
+    <option value="all">All Years</option>
+  `;
 
-  years.forEach(year => {
+  const years = [...new Set(movieList.map((movie) => movie.Year))].sort();
+
+  years.forEach((year) => {
     const option = document.createElement("option");
+
     option.value = year;
     option.textContent = year;
+
     yearFilter.appendChild(option);
   });
 }
 
+// Search and filter movies
 function filterMovies() {
   const searchTerm = searchInput.value.toLowerCase();
   const selectedYear = yearFilter.value;
 
-  const filteredMovies = movies.filter(movie => {
-    const matchesTitle = movie.Title
-      .toLowerCase()
-      .includes(searchTerm);
+  const filteredMovies = movies.filter((movie) => {
+    const matchesTitle = movie.Title.toLowerCase().includes(searchTerm);
 
-    const matchesYear =
-      selectedYear === "all" ||
-      movie.Year === selectedYear;
+    const matchesYear = selectedYear === "all" || movie.Year === selectedYear;
 
     return matchesTitle && matchesYear;
   });
@@ -126,7 +174,9 @@ function filterMovies() {
   displayMovies(filteredMovies);
 }
 
+// Event listeners
 searchInput.addEventListener("input", filterMovies);
 yearFilter.addEventListener("change", filterMovies);
 
+// Start the application
 loadMovies();
