@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css"></link/>
     <script type = "module" src="https://www.omdbapi.com/?apikey=995516c&s=Christmas"></script>
     <script src="https://kit.fontawesome.com/1758d5f575.js" crossorigin="anonymous"></script>
-    <i class="fa-duotone fa-solid fa-spinner" style="--fa-primary-color: rgb(249, 4, 4); --fa-secondary-color: rgb(35, 194, 10); --fa-secondary-opacity: 0.99;"></i>
+    <i class="spinner" style=color:primary--red, secondary--green;></i>
   </head>
   <body>
     <nav>
@@ -24,14 +24,22 @@
         <div class="search-form__group">
           <input
             class="search-form__input"
-            type="text"
-            id="searchInput"
-            placeholder="Search movies..."
+            type="search"
+            id="#search-input"
+            placeholder="Search for movies..."
             required
             />
                     
-          <button class="search-form__button" type="submit" aria-label="Search">
-            <span class="spinner hidden" aria-hidden="true"></span>
+          <button class="button" type="submit" id="search-button">
+            Search</button>
+          <div id="loading" hidden>
+           <div class="spinner"></div>
+            <p>Loading movies...</p>
+          </div>
+
+      <p id="#message"></p>
+
+      <div id="movie-container"></div>
             <svg
               class="search-form__icon"
               viewBox="0 0 24 24"
@@ -55,12 +63,12 @@
       <div>
           <label  form="sortSelect">Sort:</label>
           <select id="sort">
-          <option value="title-asc">Title A_to_Z</option>
-          <option value="title-desc">Title Z_to_A</option>
-          <option value="year-asc">Year: oldest first</option>
-          <option value="year-desc">Year: newest first</option>
-          <div id="loading" hidden>
-            <i class="fa-solid fa-spinner fa-spin"></i>
+          <option value="title-asc">Title A to Z</option>
+          <option value="title-desc">Title Z to A</option>
+          <option id="year-filter">
+          <option value="all">ALL Years</option>
+          <div id="#loading" hidden>
+            <i class="spinner"></i>
                 <p>Loading movies...</p>
           </div>
           <select id="movie-container">
@@ -71,6 +79,23 @@
           </select>
         </div>
       </div>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button id="prev-button" disabled>
+    Previous
+  </button>
+
+  <span id="page-info">Page 1 of 1</span>
+
+  <button id="next-button" disabled>
+    Next
+  </button>
+</div>
+
+
+
+
 
       <div class="movies-grid" id="moviesGrid">
         <!-- replace the hardcoded values below with dynamic data from your API.  Hint: use .map inside your javascript file (i.e. script.js)-->
@@ -153,7 +178,7 @@
           <p class="movie-card__year">2011</p>
         </div>
 
-        <div class="movie-card">
+        <div class="#movie-card">
           <img
             class="movie-card__img"
             src="https://m.media-amazon.com/images/M/MV5BMDhiMjg4ODMtYjgyNi00YjZkLWE0ZGItNjU0NGVlMzViZjdlXkEyXkFqcGc@._V1_QL75_UY562_CR4,0,380,562_.jpg"
@@ -182,7 +207,7 @@
       
     </footer>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
     
   </body>
 </html>
