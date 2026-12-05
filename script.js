@@ -1,16 +1,17 @@
 const API_URL = "/api/movies";
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static("public"));
 
 // DOM Elements
-const movieContainer = document.querySelector("#movie-container");
-const searchInput = document.querySelector("#search-input");
-const sortFilter = document.querySelector("#sort-filter");
-const loading = document.querySelector("#loading");
-const message = document.querySelector("#message");
-const searchForm = document.querySelector("#searchForm");
-const prevButton = document.querySelector("#prev-button");
-const nextButton = document.querySelector("#next-button");
-const pageInfo = document.querySelector("#page-info");
+const movieContainer = document.querySelector("movie-container");
+const searchInput = document.querySelector("search-input");
+const sortFilter = document.querySelector("sort-filter");
+const yearFilter = document.querySelector("year-filter")
+const loading = document.querySelector("loading");
+const message = document.querySelector("message");
+const searchForm = document.querySelector("searchForm");
+const prevButton = document.querySelector("prev-button");
+const nextButton = document.querySelector("next-button");
+const pageInfo = document.querySelector("page-info");
 
 // Application state
 let movies = new Map();
@@ -210,7 +211,7 @@ function displayMovies(movieList) {
 // 7. Filter movies by title and year
 // ----------------------------------
 
-function filterMovies() {
+function filteredMovies() {
   const searchTerm = searchInput.value.toLowerCase().trim();
   const selectedYear = yearFilter.value;
   const sortby = sortFilter.value;
@@ -232,9 +233,9 @@ function filterMovies() {
   // Sort results:
 
   filterMovies.sort((a,b) => {
-    switch(sortBy) {
+    switch(sortby) {
       case "title-asc":
-      return a.Title.localeComapare(b.Title);
+      return a.Title.localeCompare(b.Title);
 
       case "title-desc":
         return b.Title.localeCompare(a.Title);
@@ -332,7 +333,9 @@ searchForm.addEventListener("submit", (event) => {
   currentPageIds = [];
   currentPage = 1;
 
-  loadMovies("Christmas", 1);
+  loadMovies("searchTerm", 1);
 })
 }
+
+loadMovies("Christmas", 1)
 
