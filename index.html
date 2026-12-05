@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./style.css"></link/>
     <script type = "module" src="https://www.omdbapi.com/?apikey=995516c&s=Christmas"></script>
     <script src="https://kit.fontawesome.com/1758d5f575.js" crossorigin="anonymous"></script>
-    <i class="spinner" style=color:primary--red, secondary--green;></i>
+   
   </head>
   <body>
     <nav>
@@ -32,7 +32,7 @@
                     
           <button class="button" type="submit" id="search-button">
             Search</button>
-        <div id="movie-container"></div>
+        <div id="movie-container">
             <svg
               class="search-form__icon"
               viewBox="0 0 24 24"
@@ -47,23 +47,26 @@
             </svg>
           </button>
         </div>
+        </div>
       </form>
     </nav>
 
     <main>
       <div class="controls">
         <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
-          <select id="movie-container"></select>  
-          <select id="search-sort">
+         
+          <select id="sort-filter">
           <option value="title-asc">Title A-Z</option>
           <option value="title-desc">Title Z-A</option>
-          <option value="year-newest">Year Newest First</option>
-          <option value="year-oldest">Year Oldest First</option>
-          <select id="loading">
-            <i class="spinner"></i>
-          </select>
+          <option value="year-newest">Year: Newest First</option>
+          <option value="year-oldest">Year: Oldest First</option>
         </select>
-      </div>
+      </select>
+    </div>
+    
+      
+      
+          
    
 
 <!-- Pagination -->
@@ -173,7 +176,7 @@
       
     </footer>
 
-    <script type="module" src="./script.js"></script>
+    <script type="module" src="script.js"></script>
     
   </body>
 </html>

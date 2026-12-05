@@ -1,12 +1,11 @@
-const API_URL = "/api/movies";
-app.use(express.static("public"));
+const API_URL = "./api/movies";
 
 // DOM Elements
 const movieContainer = document.querySelector("movie-container");
 const searchInput = document.querySelector("search-input");
 const sortFilter = document.querySelector("sort-filter");
-const yearFilter = document.querySelector("year-filter")
-const loading = document.querySelector("loading");
+const yearFilter = document.querySelector("year-filter");
+const load = document.querySelector("load");
 const message = document.querySelector("message");
 const searchForm = document.querySelector("searchForm");
 const prevButton = document.querySelector("prev-button");
@@ -64,8 +63,8 @@ async function fetchMovieDetails(imdbID) {
 async function loadMovies(searchTerm, page = 1) {
   const thisRequest = ++requestId;
 
-  loading.hidden = false;
-  message.textContent = "";
+  loadMovies = false;
+  load.message = "Loading...";
 
   try {
     const data = await fetchMovies(searchTerm, page);
@@ -114,7 +113,7 @@ async function loadMovies(searchTerm, page = 1) {
     }
   } finally {
     if (thisRequest === requestId) {
-      loading.hidden = true;
+      load.hidden = true;
     }
   }
 }
@@ -150,7 +149,7 @@ const handleLiveSearch = debounce((searchTerm) => {
 
   if (!term) {
     requestId++;
-    loading.hidden = true;
+    load.hidden = true;
     movieContainer.innerHTML = "";
     message.textContent = "Enter a movie title to search.";
 
@@ -232,17 +231,17 @@ function filteredMovies() {
 
   // Sort results:
 
-  filterMovies.sort((a,b) => {
-    switch(sortby) {
+  filterMovies.sort((a, b) => {
+    switch (sortby) {
       case "title-asc":
-      return a.Title.localeCompare(b.Title);
+        return a.Title.localeCompare(b.Title);
 
       case "title-desc":
         return b.Title.localeCompare(a.Title);
 
       case "year-newest":
         return parseInt(b.Year) - parseInt(a.Year);
-      
+
       case "year-oldest":
         return parseInt(a.Year) - parseInt(b.Year);
 
@@ -251,91 +250,89 @@ function filteredMovies() {
     }
   });
 
-    displayMovies(filterMovies);
+  displayMovies(filterMovies);
 
+  // ----------------------------------
+  // 8. Populate year dropdown
+  // ----------------------------------
 
-
-// ----------------------------------
-// 8. Populate year dropdown
-// ----------------------------------
-
-function populateYearFilter(movieList) {
-  yearFilter.innerHTML = `
+  function populateYearFilter(movieList) {
+    yearFilter.innerHTML = `
     <option value="all">All Years</option>
   `;
 
-  const years = [...new Set(movieList.map((movie) => movie.Year))].sort((a, b) =>
-    parseInt(b) - parseInt(a));
+    const years = [...new Set(movieList.map((movie) => movie.Year))].sort(
+      (a, b) => parseInt(b) - parseInt(a),
+    );
 
-  years.forEach((year) => {
-    const option = document.createElement("option");
+    years.forEach((year) => {
+      const option = document.createElement("option");
 
-    option.value = year;
-    option.textContent = year;
+      option.value = year;
+      option.textContent = year;
 
-    yearFilter.appendChild(option);
+      yearFilter.appendChild(option);
+    });
+  }
+
+  // ----------------------------------
+  // 9. Pagination
+  // ----------------------------------
+
+  function updatePagination() {
+    const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
+    pageInfo.textContent =
+      totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
+
+    prevButton.disabled = currentPage <= 1;
+    nextButton.disabled = currentPage >= totalPages || totalPages === 0;
+  }
+
+  prevButton.addEventListener("click", () => {
+    if (currentPage > 1) {
+      loadMovies(currentSearch, currentPage - 1);
+    }
+  });
+
+  nextButton.addEventListener("click", () => {
+    const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
+    if (currentPage < totalPages) {
+      loadMovies(currentSearch, currentPage + 1);
+    }
+  });
+
+  // ----------------------------------
+  // 10. Event listeners
+  // ----------------------------------
+
+  // Live search as user types
+  searchInput.addEventListener("input", (event) => {
+    handleLiveSearch(event.target.value);
+  });
+
+  yearFilter.addEventListener("change", filterMovies);
+  sortFilter.addEventListener("change", filterMovies);
+
+  // Submit search immediately with Enter
+
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    // Cancel pending debounce
+    handleLiveSearch.cancel();
+
+    const searchTerm = searchInput.value.trim();
+
+    if (!searchTerm) return;
+
+    movies.clear();
+    currentPageIds = [];
+    currentPage = 1;
+
+    loadMovies("searchTerm", 1);
   });
 }
 
-// ----------------------------------
-// 9. Pagination
-// ----------------------------------
-
-function updatePagination() {
-  const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
-
-  pageInfo.textContent =
-    totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
-
-  prevButton.disabled = currentPage <= 1;
-  nextButton.disabled = currentPage >= totalPages || totalPages === 0;
-}
-
-prevButton.addEventListener("click", () => {
-  if (currentPage > 1) {
-    loadMovies(currentSearch, currentPage - 1);
-  }
-});
-
-nextButton.addEventListener("click", () => {
-  const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
-
-  if (currentPage < totalPages) {
-    loadMovies(currentSearch, currentPage + 1);
-  }
-});
-
-// ----------------------------------
-// 10. Event listeners
-// ----------------------------------
-
-// Live search as user types
-searchInput.addEventListener("input", (event) => {
-  handleLiveSearch(event.target.value);
-});
-
-yearFilter.addEventListener("change", filterMovies);
-sortFilter.addEventListener("change", filterMovies);
-
-// Submit search immediately with Enter
-
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  // Cancel pending debounce
-  handleLiveSearch.cancel();
-
-  const searchTerm = searchInput.value.trim();
-
-  if (!searchTerm) return;
-
-  movies.clear();
-  currentPageIds = [];
-  currentPage = 1;
-
-  loadMovies("searchTerm", 1);
-})
-}
-
-loadMovies("Christmas", 1)
-
+loadMovies("Christmas", 1);
