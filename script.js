@@ -1,15 +1,16 @@
-const API_URL = "./api/movies";
+const API_URL = "https://www.omdbapi.com/?apikey="; // Replace with your actual OMDb API key
+
 
 // DOM Elements
-const movieContainer = document.querySelector("movie-container");
-const searchInput = document.querySelector("search-input");
-const sortFilter = document.querySelector("sort-filter");
-const yearFilter = document.querySelector("year-filter");
-const load = document.querySelector("load");
-const message = document.querySelector("message");
-const searchForm = document.querySelector("searchForm");
-const prevButton = document.querySelector("prev-button");
-const nextButton = document.querySelector("next-button");
+const movieContainer = document.querySelector("#movie-container");
+const searchInput = document.querySelector("#search-input");
+const sortFilter = document.querySelector("#sort-filter");
+const yearFilter = document.querySelector("#year-filter");
+const load = document.querySelector("#load");
+const message = document.querySelector("#message");
+const searchForm = document.querySelector("#searchForm");
+const prevButton = document.querySelector("#prev-button");
+const nextButton = document.querySelector("#next-button");
 const pageInfo = document.querySelector("page-info");
 
 // Application state
@@ -23,11 +24,11 @@ let requestId = 0;
 const RESULTS_PER_PAGE = 10;
 const DEBOUNCE_DELAY = 400;
 
-// ----------------------------------
-// 1. Fetch search results from OMDb
-// ----------------------------------
 
-async function fetchMovies(searchTerm, page = 1) {
+// 1. Fetch search results from OMDb
+
+
+async function fetchMovies() {
   const response = await fetch(
     `${API_URL}?search=${encodeURIComponent(searchTerm)}&page=${page}`,
   );
@@ -40,9 +41,9 @@ async function fetchMovies(searchTerm, page = 1) {
 
   return data;
 }
-// ----------------------------------
+
 // 2. Fetch individual movie details
-// ----------------------------------
+
 
 async function fetchMovieDetails(imdbID) {
   const response = await fetch(`${API_URL}/${encodeURIComponent(imdbID)}`);
@@ -56,15 +57,15 @@ async function fetchMovieDetails(imdbID) {
   return data;
 }
 
-// ----------------------------------
+
 // 3. Load movies into the Map
-// ----------------------------------
+
 
 async function loadMovies(searchTerm, page = 1) {
   const thisRequest = ++requestId;
 
-  loadMovies = false;
-  load.message = "Loading...";
+  load.hidden = false;
+  message.textContent = "";
 
   try {
     const data = await fetchMovies(searchTerm, page);
@@ -118,9 +119,9 @@ async function loadMovies(searchTerm, page = 1) {
   }
 }
 
-// ----------------------------------
+
 // 4. Debounce function
-// ----------------------------------
+
 
 function debounce(callback, delay) {
   let timer;
@@ -140,9 +141,9 @@ function debounce(callback, delay) {
   return debouncedFunction;
 }
 
-// ----------------------------------
+
 // 5. Live search
-// ----------------------------------
+
 
 const handleLiveSearch = debounce((searchTerm) => {
   const term = searchTerm.trim();
@@ -169,9 +170,9 @@ const handleLiveSearch = debounce((searchTerm) => {
   loadMovies(term, 1);
 }, DEBOUNCE_DELAY);
 
-// ----------------------------------
+
 // 6. Display movie cards
-// ----------------------------------
+
 
 function displayMovies(movieList) {
   movieContainer.innerHTML = "";
@@ -206,11 +207,11 @@ function displayMovies(movieList) {
   });
 }
 
-// ----------------------------------
-// 7. Filter movies by title and year
-// ----------------------------------
 
-function filteredMovies() {
+// 7. Filter movies by title and year
+
+
+function filterMovies() {
   const searchTerm = searchInput.value.toLowerCase().trim();
   const selectedYear = yearFilter.value;
   const sortby = sortFilter.value;
@@ -231,7 +232,7 @@ function filteredMovies() {
 
   // Sort results:
 
-  filterMovies.sort((a, b) => {
+  filteredMovies.sort((a, b) => {
     switch (sortby) {
       case "title-asc":
         return a.Title.localeCompare(b.Title);
@@ -252,9 +253,9 @@ function filteredMovies() {
 
   displayMovies(filterMovies);
 
-  // ----------------------------------
+  
   // 8. Populate year dropdown
-  // ----------------------------------
+  
 
   function populateYearFilter(movieList) {
     yearFilter.innerHTML = `
@@ -273,12 +274,11 @@ function filteredMovies() {
 
       yearFilter.appendChild(option);
     });
-  }
+  
 
-  // ----------------------------------
+  
   // 9. Pagination
-  // ----------------------------------
-
+  
   function updatePagination() {
     const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
 
@@ -303,10 +303,9 @@ function filteredMovies() {
     }
   });
 
-  // ----------------------------------
+  
   // 10. Event listeners
-  // ----------------------------------
-
+  
   // Live search as user types
   searchInput.addEventListener("input", (event) => {
     handleLiveSearch(event.target.value);
@@ -331,8 +330,9 @@ function filteredMovies() {
     currentPageIds = [];
     currentPage = 1;
 
-    loadMovies("searchTerm", 1);
+loadMovies(searchTerm, 1);
   });
 }
 
-loadMovies("Christmas", 1);
+loadMovies("Christmas", 1)
+}
