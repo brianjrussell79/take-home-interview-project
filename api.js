@@ -1,8 +1,4 @@
-
-
-
-
-// // Create the Christmas Movie List from OMDBapi with API_KEY and Christmas search, page 1
+// // Create the Christmas Movie List from OMDBapi with API_KEY and Christmas search
 const christmasMovies = [
   {
     Title: "The Nightmare Before Christmas",
@@ -70,22 +66,3 @@ const searchResponse = {
 "totalResults": "7008",
 "Response": "True"
 };
-
-
-
-// Notes of key line and retieval of data
-
-movies.set(movie.imdbID, movie);
-
-
-// Get one movie
-movies.get("tt0107688");
-
-// Get all movies
-[...movies.values()];
-
-// Get all IMDb IDs
-[...movies.keys()];
-
-// Get the number of stored movies
-movies.size;

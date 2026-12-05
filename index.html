@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simplified Movies API ref</title>
-    <link rel="stylesheet" href="style.css"></link/>
+    <link rel="stylesheet" href="./style.css"></link/>
     <script type = "module" src="https://www.omdbapi.com/?apikey=995516c&s=Christmas"></script>
     <script src="https://kit.fontawesome.com/1758d5f575.js" crossorigin="anonymous"></script>
     <i class="spinner" style=color:primary--red, secondary--green;></i>
@@ -61,19 +61,17 @@
       <div class="controls">
         <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
       <div>
-          <label  form="sortSelect">Sort:</label>
-          <select id="sort">
-          <option value="title-asc">Title A to Z</option>
-          <option value="title-desc">Title Z to A</option>
-          <option id="year-filter">
-          <option value="all">ALL Years</option>
-          <div id="#loading" hidden>
+          <select id="movie-container"></select>  
+          <select id="sort-filter" hidden></select>
+          <option value="title-asc">Title A-Z</option>
+          <option value="title-desc">Title Z-A</option>
+          <option value="year-newest">Year Newest First</option>
+          <option value="year-oldest">Year Oldest First</option>
+          <select id="loading" hidden>
             <i class="spinner"></i>
                 <p>Loading movies...</p>
           </div>
-          <select id="movie-container">
           </select>
-        </select>
       </select>
         </select>
           </select>
@@ -207,7 +205,7 @@
       
     </footer>
 
-    <script type="module" src="script.js"></script>
+    <script type="module" src="./script.js"></script>
     
   </body>
 </html>

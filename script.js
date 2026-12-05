@@ -1,9 +1,10 @@
 const API_URL = "/api/movies";
+app.use(express.static(path.join(__dirname, "public")));
 
 // DOM Elements
 const movieContainer = document.querySelector("#movie-container");
 const searchInput = document.querySelector("#search-input");
-const yearFilter = document.querySelector("#year-filter");
+const sortFilter = document.querySelector("#sort-filter");
 const loading = document.querySelector("#loading");
 const message = document.querySelector("#message");
 const searchForm = document.querySelector("#searchForm");
@@ -68,31 +69,33 @@ async function loadMovies(searchTerm, page = 1) {
   try {
     const data = await fetchMovies(searchTerm, page);
 
-    // Ignore outdated search responses
     if (thisRequest !== requestId) return;
 
-    totalResults = Number(data.totalResults || 0);
-
-    // Save IMDb IDs for the current page
-    currentPageIds = data.Search.map((movie) => movie.imdbID);
+    if (data.Error) {
+      throw new Error(data.Error);
+    }
 
     if (!data.Search || data.Search.length === 0) {
       currentPageIds = [];
       totalResults = 0;
-      displayMovies = [];
+      currentPage = page;
+
+      displayMovies([]);
       updatePagination();
       return;
     }
 
-    // Fetch all movie details simultaneously
+    totalResults = Number(data.totalResults || 0);
+
+    currentPageIds = data.Search.map((movie) => movie.imdbID);
+
+    // Fetch individual movie details
     const detailedMovies = await Promise.all(
       currentPageIds.map((id) => fetchMovieDetails(id)),
     );
 
-    // Ignore outdated detail responses
     if (thisRequest !== requestId) return;
 
-    // Store movies in the existing Map
     detailedMovies.forEach((movie) => {
       movies.set(movie.imdbID, movie);
     });
@@ -149,8 +152,11 @@ const handleLiveSearch = debounce((searchTerm) => {
     loading.hidden = true;
     movieContainer.innerHTML = "";
     message.textContent = "Enter a movie title to search.";
+
     currentPageIds = [];
     totalResults = 0;
+    currentPage = 1;
+
     updatePagination();
     return;
   }
@@ -207,8 +213,9 @@ function displayMovies(movieList) {
 function filterMovies() {
   const searchTerm = searchInput.value.toLowerCase().trim();
   const selectedYear = yearFilter.value;
+  const sortby = sortFilter.value;
 
-  const filteredMovies = currentPageIds
+  let filteredMovies = currentPageIds
     .map((id) => movies.get(id))
     .filter((movie) => {
       if (!movie) return false;
@@ -221,7 +228,31 @@ function filterMovies() {
     });
 
   displayMovies(filteredMovies);
-}
+
+  // Sort results:
+
+  filterMovies.sort((a,b) => {
+    switch(sortBy) {
+      case "title-asc":
+      return a.Title.localeComapare(b.Title);
+
+      case "title-desc":
+        return b.Title.localeCompare(a.Title);
+
+      case "year-newest":
+        return parseInt(b.Year) - parseInt(a.Year);
+      
+      case "year-oldest":
+        return parseInt(a.Year) - parseInt(b.Year);
+
+      default:
+        return 0;
+    }
+  });
+
+    displayMovies(filterMovies);
+
+
 
 // ----------------------------------
 // 8. Populate year dropdown
@@ -232,7 +263,8 @@ function populateYearFilter(movieList) {
     <option value="all">All Years</option>
   `;
 
-  const years = [...new Set(movieList.map((movie) => movie.Year))].sort();
+  const years = [...new Set(movieList.map((movie) => movie.Year))].sort((a, b) =>
+    parseInt(b) - parseInt(a));
 
   years.forEach((year) => {
     const option = document.createElement("option");
@@ -281,6 +313,9 @@ searchInput.addEventListener("input", (event) => {
   handleLiveSearch(event.target.value);
 });
 
+yearFilter.addEventListener("change", filterMovies);
+sortFilter.addEventListener("change", filterMovies);
+
 // Submit search immediately with Enter
 
 searchForm.addEventListener("submit", (event) => {
@@ -297,5 +332,7 @@ searchForm.addEventListener("submit", (event) => {
   currentPageIds = [];
   currentPage = 1;
 
-  loadMovies(searchTerm, 1);
-});
+  loadMovies("Christmas", 1);
+})
+}
+
