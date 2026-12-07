@@ -1,4 +1,4 @@
-const API_URL = "https://www.omdbapi.com/?apikey="; // Replace with your actual OMDb API key
+
 
 
 // DOM Elements
@@ -11,7 +11,7 @@ const message = document.querySelector("#message");
 const searchForm = document.querySelector("#searchForm");
 const prevButton = document.querySelector("#prev-button");
 const nextButton = document.querySelector("#next-button");
-const pageInfo = document.querySelector("page-info");
+const pageInfo = document.querySelector("#page-info");
 
 // Application state
 let movies = new Map();
@@ -24,13 +24,11 @@ let requestId = 0;
 const RESULTS_PER_PAGE = 10;
 const DEBOUNCE_DELAY = 400;
 
-
 // 1. Fetch search results from OMDb
 
-
-async function fetchMovies() {
+async function fetchMovies(searchTerm, page = 1) {
   const response = await fetch(
-    `${API_URL}?search=${encodeURIComponent(searchTerm)}&page=${page}`,
+    `${API_URL}&s=${encodeURIComponent(searchTerm)}&page=${page}`
   );
 
   const data = await response.json();
@@ -44,9 +42,8 @@ async function fetchMovies() {
 
 // 2. Fetch individual movie details
 
-
 async function fetchMovieDetails(imdbID) {
-  const response = await fetch(`${API_URL}/${encodeURIComponent(imdbID)}`);
+  const response = await fetch(`${API_URL}&i=${encodeURIComponent(imdbID)}`);
 
   const data = await response.json();
 
@@ -57,11 +54,9 @@ async function fetchMovieDetails(imdbID) {
   return data;
 }
 
-
 // 3. Load movies into the Map
 
-
-async function loadMovies(searchTerm, page = 1) {
+async function loadMovies(searchTerm, page) {
   const thisRequest = ++requestId;
 
   load.hidden = false;
@@ -119,9 +114,7 @@ async function loadMovies(searchTerm, page = 1) {
   }
 }
 
-
 // 4. Debounce function
-
 
 function debounce(callback, delay) {
   let timer;
@@ -141,9 +134,7 @@ function debounce(callback, delay) {
   return debouncedFunction;
 }
 
-
 // 5. Live search
-
 
 const handleLiveSearch = debounce((searchTerm) => {
   const term = searchTerm.trim();
@@ -170,9 +161,7 @@ const handleLiveSearch = debounce((searchTerm) => {
   loadMovies(term, 1);
 }, DEBOUNCE_DELAY);
 
-
 // 6. Display movie cards
-
 
 function displayMovies(movieList) {
   movieContainer.innerHTML = "";
@@ -207,11 +196,9 @@ function displayMovies(movieList) {
   });
 }
 
-
 // 7. Filter movies by title and year
 
-
-function filterMovies() {
+function filteredMovies() {
   const searchTerm = searchInput.value.toLowerCase().trim();
   const selectedYear = yearFilter.value;
   const sortby = sortFilter.value;
@@ -251,11 +238,9 @@ function filterMovies() {
     }
   });
 
-  displayMovies(filterMovies);
+  displayMovies(filteredMovies);
 
-  
   // 8. Populate year dropdown
-  
 
   function populateYearFilter(movieList) {
     yearFilter.innerHTML = `
@@ -274,65 +259,62 @@ function filterMovies() {
 
       yearFilter.appendChild(option);
     });
-  
 
-  
-  // 9. Pagination
-  
-  function updatePagination() {
-    const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+    // 9. Pagination
 
-    pageInfo.textContent =
-      totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
+    function updatePagination() {
+      const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
 
-    prevButton.disabled = currentPage <= 1;
-    nextButton.disabled = currentPage >= totalPages || totalPages === 0;
+      pageInfo.textContent =
+        totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
+
+      prevButton.disabled = currentPage <= 1;
+      nextButton.disabled = currentPage >= totalPages || totalPages === 0;
+    }
+
+    prevButton.addEventListener("click", () => {
+      if (currentPage > 1) {
+        loadMovies(currentSearch, currentPage - 1);
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
+      if (currentPage < totalPages) {
+        loadMovies(currentSearch, currentPage + 1);
+      }
+    });
+
+    // 10. Event listeners
+
+    // Live search as user types
+    searchInput.addEventListener("input", (event) => {
+      handleLiveSearch(event.target.value);
+    });
+
+    yearFilter.addEventListener("change", filterMovies);
+    sortFilter.addEventListener("change", filterMovies);
+
+    // Submit search immediately with Enter
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      // Cancel pending debounce
+      handleLiveSearch.cancel();
+
+      const searchTerm = searchInput.value.trim();
+
+      if (!searchTerm) return;
+
+      movies.clear();
+      currentPageIds = [];
+      currentPage = 1;
+
+      loadMovies(searchTerm, 1);
+    });
   }
 
-  prevButton.addEventListener("click", () => {
-    if (currentPage > 1) {
-      loadMovies(currentSearch, currentPage - 1);
-    }
-  });
-
-  nextButton.addEventListener("click", () => {
-    const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
-
-    if (currentPage < totalPages) {
-      loadMovies(currentSearch, currentPage + 1);
-    }
-  });
-
-  
-  // 10. Event listeners
-  
-  // Live search as user types
-  searchInput.addEventListener("input", (event) => {
-    handleLiveSearch(event.target.value);
-  });
-
-  yearFilter.addEventListener("change", filterMovies);
-  sortFilter.addEventListener("change", filterMovies);
-
-  // Submit search immediately with Enter
-
-  searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    // Cancel pending debounce
-    handleLiveSearch.cancel();
-
-    const searchTerm = searchInput.value.trim();
-
-    if (!searchTerm) return;
-
-    movies.clear();
-    currentPageIds = [];
-    currentPage = 1;
-
-loadMovies(searchTerm, 1);
-  });
-}
-
-loadMovies("Christmas", 1)
+  loadMovies("Christmas", 1);
 }

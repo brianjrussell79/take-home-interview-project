@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simplified Movies API ref</title>
     <link rel="stylesheet" href="./style.css"></link/>
-    <script type = "module" src="https://www.omdbapi.com/?apikey=995516c&s=Christmas"></script>
+    <script src="config.js"></script>
     <script src="https://kit.fontawesome.com/1758d5f575.js" crossorigin="anonymous"></script>
    
   </head>
@@ -55,132 +55,28 @@
         <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
       </div>
   
-      <div class="movie-grid">
-        <p id="movie-grid" class="movie">
-      </p>
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-  
-      <div class="movie-grid">
-      <div class="movie-container">
-      <div class="movies-grid" id="moviesGrid">
-      <div class="movie-card">
-          <img  class="movie-card__img" src= "">
-          <h2 class="movie-card__title">""</h2>
-          <p class="movie-card__year">#</p>
-      </div>
-    </div>
-  </div>
-             
+      
+      <!-- Movie Container -->
+
+      <div id="movie-container" class="movies-grid"></div>
+            
+            
     <!-- FILTER -->
           <div class="movie-grid">
             <div id="sort-filter">
-          <option value="title-asc">Title: A-Z</option>
-          <option value="title-desc">Title: Z-A</option>
-          <div id="year-filter">
-            <option value="year-newest">Year: Newest First</option>
-            <option value="year-oldest">Year: Oldest First</option>
-          </div>
-          <div id="message-filter" class="filter hidden">
-            <option value="message">Message</option>
-          </div>
-          <div id="loading-filter" class="filter hidden">
-            <option value="loading">Loading </option>
+          <select>
+              <option value="title-asc">Title: A-Z</option>
+              <option value="title-desc">Title: Z-A</option>
+              <option value="year-newest">Year: Newest First</option>
+              <option value="year-oldest">Year: Oldest First</option>
+           <div id="message-filter" class="filter hidden">
+           <div id="loading-filter" class="filter hidden">
           </div>
         </div>
-        
+      </select>
+    </div>
+  </div>
+          
      <!-- Pagination -->
           
           <div class="pagination">
