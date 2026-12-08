@@ -1,6 +1,3 @@
-
-
-
 // DOM Elements
 const movieContainer = document.querySelector("#movie-container");
 const searchInput = document.querySelector("#search-input");
@@ -28,7 +25,7 @@ const DEBOUNCE_DELAY = 400;
 
 async function fetchMovies(searchTerm, page = 1) {
   const response = await fetch(
-    `${API_URL}&s=${encodeURIComponent(searchTerm)}&page=${page}`
+    `${API_URL}&s=${encodeURIComponent(searchTerm)}&page=${page}`,
   );
 
   const data = await response.json();
@@ -183,14 +180,14 @@ function displayMovies(movieList) {
         : "https://placehold.co/300x450?text=No+Poster";
 
     card.innerHTML = `
-      <img src="${poster}" alt="${movie.Title} poster">
+       <img class="movie-card__img" src="${poster}" alt="${movie.Title} poster">
 
       <div class="movie-info">
-        <h2>${movie.Title}</h2>
-        <p>${movie.Year}</p>
-        <p>${movie.Genre || "Movie"}</p>
-      </div>
-    `;
+    <h2 class="movie-card__title">${movie.Title}</h2>
+    <p class="movie-card__year">${movie.Year}</p>
+    <p>${movie.Genre || "Movie"}</p>
+  </div>
+`;
 
     movieContainer.appendChild(card);
   });
@@ -198,7 +195,7 @@ function displayMovies(movieList) {
 
 // 7. Filter movies by title and year
 
-function filteredMovies() {
+function filterMovies() {
   const searchTerm = searchInput.value.toLowerCase().trim();
   const selectedYear = yearFilter.value;
   const sortby = sortFilter.value;
@@ -239,82 +236,82 @@ function filteredMovies() {
   });
 
   displayMovies(filteredMovies);
+}
 
-  // 8. Populate year dropdown
+// 8. Populate year dropdown
 
-  function populateYearFilter(movieList) {
-    yearFilter.innerHTML = `
+function populateYearFilter(movieList) {
+  yearFilter.innerHTML = `
     <option value="all">All Years</option>
   `;
 
-    const years = [...new Set(movieList.map((movie) => movie.Year))].sort(
-      (a, b) => parseInt(b) - parseInt(a),
-    );
+  const years = [...new Set(movieList.map((movie) => movie.Year))].sort(
+    (a, b) => parseInt(b) - parseInt(a),
+  );
 
-    years.forEach((year) => {
-      const option = document.createElement("option");
+  years.forEach((year) => {
+    const option = document.createElement("option");
 
-      option.value = year;
-      option.textContent = year;
+    option.value = year;
+    option.textContent = year;
 
-      yearFilter.appendChild(option);
-    });
-
-    // 9. Pagination
-
-    function updatePagination() {
-      const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
-
-      pageInfo.textContent =
-        totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
-
-      prevButton.disabled = currentPage <= 1;
-      nextButton.disabled = currentPage >= totalPages || totalPages === 0;
-    }
-
-    prevButton.addEventListener("click", () => {
-      if (currentPage > 1) {
-        loadMovies(currentSearch, currentPage - 1);
-      }
-    });
-
-    nextButton.addEventListener("click", () => {
-      const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
-
-      if (currentPage < totalPages) {
-        loadMovies(currentSearch, currentPage + 1);
-      }
-    });
-
-    // 10. Event listeners
-
-    // Live search as user types
-    searchInput.addEventListener("input", (event) => {
-      handleLiveSearch(event.target.value);
-    });
-
-    yearFilter.addEventListener("change", filterMovies);
-    sortFilter.addEventListener("change", filterMovies);
-
-    // Submit search immediately with Enter
-
-    searchForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      // Cancel pending debounce
-      handleLiveSearch.cancel();
-
-      const searchTerm = searchInput.value.trim();
-
-      if (!searchTerm) return;
-
-      movies.clear();
-      currentPageIds = [];
-      currentPage = 1;
-
-      loadMovies(searchTerm, 1);
-    });
-  }
-
-  loadMovies("Christmas", 1);
+    yearFilter.appendChild(option);
+  });
 }
+
+// 9. Pagination
+
+function updatePagination() {
+  const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
+  pageInfo.textContent =
+    totalPages > 0 ? `Page ${currentPage} of ${totalPages}` : "Page 0 of 0";
+
+  prevButton.disabled = currentPage <= 1;
+  nextButton.disabled = currentPage >= totalPages || totalPages === 0;
+}
+
+prevButton.addEventListener("click", () => {
+  if (currentPage > 1) {
+    loadMovies(currentSearch, currentPage - 1);
+  }
+});
+
+nextButton.addEventListener("click", () => {
+  const totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
+  if (currentPage < totalPages) {
+    loadMovies(currentSearch, currentPage + 1);
+  }
+});
+
+// 10. Event listeners
+
+// Live search as user types
+searchInput.addEventListener("input", (event) => {
+  handleLiveSearch(event.target.value);
+});
+
+yearFilter.addEventListener("change", filterMovies);
+sortFilter.addEventListener("change", filterMovies);
+
+// Submit search immediately with Enter
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  // Cancel pending debounce
+  handleLiveSearch.cancel();
+
+  const searchTerm = searchInput.value.trim();
+
+  if (!searchTerm) return;
+
+  movies.clear();
+  currentPageIds = [];
+  currentPage = 1;
+
+  loadMovies(searchTerm, 1);
+});
+
+loadMovies("Christmas", 1);

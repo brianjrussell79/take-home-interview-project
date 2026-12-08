@@ -191,15 +191,25 @@ main {
   /* min-height at 100vh so higher zooms will not make site look bad */
 }
 
-.controls {
+
+.results__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
-  margin: -20px auto 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.results__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .sort-filter {
+  display: flex;
+  
   border: 1px solid gray;
   padding: 2px;
   border-radius: 16px;

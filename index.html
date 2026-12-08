@@ -51,31 +51,30 @@
     </nav>
 
  <main>
-      <div class="controls">
-        <p id="resultsInfo" class="resultsInfo"><span>Showing: </span>Christmas</p>
-      </div>
-  
-      
-      <!-- Movie Container -->
-
-      <div id="movie-container" class="movies-grid"></div>
-            
-            
-    <!-- FILTER -->
-          <div class="movie-grid">
-            <div id="sort-filter">
-          <select>
-              <option value="title-asc">Title: A-Z</option>
-              <option value="title-desc">Title: Z-A</option>
-              <option value="year-newest">Year: Newest First</option>
-              <option value="year-oldest">Year: Oldest First</option>
-           <div id="message-filter" class="filter hidden">
-           <div id="loading-filter" class="filter hidden">
-          </div>
-        </div>
-      </select>
-    </div>
+    <div class="results__header">
+      <p id="resultsInfo" class="resultsInfo">
+        <span>Showing: </span>Christmas
+      </p>
+  <div class="results__filters">
+    <select id="sort-filter">
+      <option value="title-asc">Title: A-Z</option>
+      <option value="title-desc">Title: Z-A</option>
+      <option value="year-newest">Year: Newest First</option>
+      <option value="year-oldest">Year: Oldest First</option>
+    </select>
+    <select id="year-filter">
+      <option value="all">All Years</option>
+    </select>
   </div>
+</div>
+<div id="message" class="filter hidden"></div>
+<div id="load" class="filter hidden"></div>
+        
+      <!-- Movie Container -->
+    <div id="movie-container" class="movies-grid"></div>      
+            
+            
+
           
      <!-- Pagination -->
           
@@ -91,7 +90,7 @@
     </main>
               
               <footer>
-                <p>Created by Brian J. Russell. Powered by OMDBapi.</p>
+                <p>  ©2026  Brian J. Russell.  Powered by OMDBapi.</p>
                 
               </footer>
 
