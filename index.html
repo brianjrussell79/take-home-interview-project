@@ -53,7 +53,7 @@
  <main>
     <div class="results__header">
       <p id="resultsInfo" class="resultsInfo">
-        <span>Showing: </span>Christmas
+        <span>Showing:[]; </span>
       </p>
   <div class="results__filters">
     <select id="sort-filter">
@@ -67,8 +67,10 @@
     </select>
   </div>
 </div>
-<div id="message" class="filter hidden"></div>
-<div id="load" class="filter hidden"></div>
+<div id="message" class="filter"></div>
+<div id="load" class="filter hidden">
+  <div class="spinner"></div>
+</div>
         
       <!-- Movie Container -->
     <div id="movie-container" class="movies-grid"></div>      

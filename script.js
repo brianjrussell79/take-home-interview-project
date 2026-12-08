@@ -94,6 +94,8 @@ async function loadMovies(searchTerm, page) {
     });
 
     currentSearch = searchTerm;
+    document.getElementById("resultsInfo").textContent =
+  `Showing: ${searchTerm}`;
     currentPage = page;
 
     populateYearFilter([...movies.values()]);
@@ -212,8 +214,7 @@ function filterMovies() {
       return matchesTitle && matchesYear;
     });
 
-  displayMovies(filteredMovies);
-
+ 
   // Sort results:
 
   filteredMovies.sort((a, b) => {

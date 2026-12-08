@@ -170,8 +170,8 @@ nav:has(.search-form__input:hover) {
 }
 
 .spinner {
-  width: 40px;
-  height: 40px;
+  width: 80px;
+  height: 80px;
   border: 4px solid #ddd;
   border-top: 4px solid #e63946;
   border-radius: 50%;
@@ -306,12 +306,13 @@ main {
 }
 
 /* Loading container */
-#loading {
-  text-align: center;
-  padding: 30px;
+#load {
+ display: flex;
+ justify-content: center;
+ padding: 30px;
 }
 
-#loading[hidden] {
+#load[hidden] {
   display: none;
 }
 
